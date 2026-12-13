@@ -54,7 +54,7 @@
   "The unquoted SQL name of an identifier designator: keywords/symbols are
    rendered kebab->snake (namespace dropped), strings are exact. Throws
    :sqlite-cljs/argument-error for anything else, for the empty string and
-   for names containing a NUL character (an embedded NUL would truncate the
+   for names containing a NUL character (an embedded NUL would truncate the name)."
   [x]
   (let [s (cond
             (or (keyword? x) (symbol? x)) (kebab->snake x)
